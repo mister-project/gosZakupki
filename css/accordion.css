@@ -11,3 +11,11 @@
 .accordion-item.is-open .accordion-header {
   font-weight: 600;
 }
+
+button .accordion-header {
+  margin: 20 px;
+  width: 200px;
+  height: 40px;
+  /* border-radius: 60px;
+  margin-bottom: 18px; */
+}
