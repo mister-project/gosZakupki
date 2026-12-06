@@ -12,6 +12,7 @@
 
   <link rel="stylesheet" href="./css/addResultCall.css" />
   <link rel="stylesheet" href="./css/modalOverlay.css" />
+  <link rel="stylesheet" href="css/accordion.css"> дключение стилей аккордеона
   <!-- стили модального окна для изменения срок таблицы -->
   <link rel="icon" type="image/png" href="jmg/150-150.png" />
   <!-- <script type="module" src="./scripts/getLs.js" defer></script> Перспективный модуль для сохранения данных таблиц в LocalStorage-->
@@ -124,8 +125,44 @@ e:mail: nadezhnyypostavshchik@yandex.ru
   <a name="search"></a>
   <input type="file" id="fileInput" accept=".json" />
   <!-- КНОПКИ ОКОНЧАНИЕ -->
+  <!-- =========================== -->
+  <!-- АККОРДЕОН НАЧАЛО -->
+
+  <!-- Разметка -->
+  <div class="faq" id="faq">
+    <div class="accordion-item">
+      <button class="accordion-header">Вопрос 1</button>
+      <div class="accordion-content">
+        <p>Ответ 1</p>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <button class="accordion-header">Вопрос 2</button>
+      <div class="accordion-content">
+        <p>Ответ 2</p>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initAccordion } from './scripts/accordion.js';
+
+    const faq = initAccordion('#faq', {
+      single: true,      // открыт один пункт за раз
+      openFirst: false,   // все пункты ЗАКРЫТЫ по умолчанию
+      // openFirst: true,   // все пункты   ОКТРЫТЫ по умолчанию
+      duration: 250
+    });
+
+    // API: faq.open(item), faq.close(item), faq.toggle(item), faq.destroy()
+  </script>
+
+
+
+  <!-- АККОРДЕОН ОКОНЧАНИЕ -->
   <!-- ======================== -->
   <!-- ОКНО ДЛЯ ФИЛЬТРАЦИИ НАЧАЛО-->
+
   <div>
     <input type="text" id="filter" placeholder="Фильтровать" />
     <button id="btnFilter">Очистить фильтр</button>
